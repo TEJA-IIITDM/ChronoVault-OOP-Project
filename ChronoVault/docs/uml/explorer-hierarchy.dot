@@ -1,0 +1,19 @@
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", nodesep=0.35, ranksep=1.1, bgcolor="white", pad=0.25];
+  node  [shape=plain, fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=10];
+
+  Explorer [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E8F4FA">
+      <TR><TD><B><I>Explorer</I></B><BR/>«abstract»</TD></TR><HR/>
+      <TR><TD ALIGN="LEFT"># name_ : string<BR ALIGN="LEFT"/># available_ : bool<BR ALIGN="LEFT"/></TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">+ name() : string<BR ALIGN="LEFT"/>+ isAvailable() : bool<BR ALIGN="LEFT"/>+ setAvailable(bool)<BR ALIGN="LEFT"/><I>+ type() : string  = 0</I><BR ALIGN="LEFT"/><I>+ action() : string  = 0</I><BR ALIGN="LEFT"/><I>+ specialAbility() : string  = 0</I><BR ALIGN="LEFT"/><I>+ energyRefund(int) : int  = 0</I><BR ALIGN="LEFT"/>+ ~Explorer() «virtual»<BR ALIGN="LEFT"/></TD></TR>
+    </TABLE>>];
+  Historian [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF6DD"><TR><TD><B>Historian</B></TD></TR><HR/><TR><TD ALIGN="LEFT">type()  action()<BR ALIGN="LEFT"/>specialAbility()<BR ALIGN="LEFT"/>refund 0%<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  Engineer [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF6DD"><TR><TD><B>Engineer</B></TD></TR><HR/><TR><TD ALIGN="LEFT">type()  action()<BR ALIGN="LEFT"/>specialAbility()<BR ALIGN="LEFT"/>refund 0%<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  Guardian [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF6DD"><TR><TD><B>Guardian</B></TD></TR><HR/><TR><TD ALIGN="LEFT">type()  action()<BR ALIGN="LEFT"/>specialAbility()<BR ALIGN="LEFT"/>refund 0%<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  Scientist [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#DDF7E8"><TR><TD><B>Scientist</B></TD></TR><HR/><TR><TD ALIGN="LEFT">type()  action()<BR ALIGN="LEFT"/>specialAbility()<BR ALIGN="LEFT"/>refund 20% (NEW)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  CV [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E8F4FA"><TR><TD><B>ChronoVault</B><BR/>- explorers_ : vector&lt;unique_ptr&lt;Explorer&gt;&gt;</TD></TR></TABLE>>];
+  Historian -> Explorer [arrowhead=empty]; Engineer -> Explorer [arrowhead=empty]; Guardian -> Explorer [arrowhead=empty]; Scientist -> Explorer [arrowhead=empty];
+  CV -> Explorer [arrowhead=none, arrowtail=diamond, dir=both, label=" owns 4 (composition)"];
+}

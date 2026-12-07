@@ -1,0 +1,34 @@
+digraph G {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.35, ranksep=0.8, bgcolor="white", pad=0.25];
+  node  [shape=plain, fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=10];
+
+  ChronoVault [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E8F4FA">
+      <TR><TD><B>ChronoVault</B></TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">- energy_ : int,  - nextId_ : int<BR ALIGN="LEFT"/>- missions_ : Repository&lt;Mission&gt;<BR ALIGN="LEFT"/>- explorers_ : vector&lt;unique_ptr&lt;Explorer&gt;&gt;<BR ALIGN="LEFT"/></TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">+ createMission(name, timeline, type, energy)<BR ALIGN="LEFT"/>+ createMission(name, timeline, type)  «overload»<BR ALIGN="LEFT"/>+ editMission(), launchMission()<BR ALIGN="LEFT"/>+ cancelMission(), duplicateMission()<BR ALIGN="LEFT"/>+ rechargeEnergy(int) / rechargeEnergy()  «overload»<BR ALIGN="LEFT"/>+ setExplorerAvailable(type, bool)<BR ALIGN="LEFT"/>+ searchMissions(text, status, explorer)<BR ALIGN="LEFT"/>+ countByStatus() : map&lt;string,int&gt;<BR ALIGN="LEFT"/>+ saveToFile(path), loadFromFile(path)<BR ALIGN="LEFT"/>«friend» energyReport(const ChronoVault&amp;)<BR ALIGN="LEFT"/></TD></TR>
+    </TABLE>>];
+  Repository [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FDE8E8">
+      <TR><TD><B>Repository&lt;T&gt;</B><BR/>«class template»</TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">- items_ : vector&lt;T&gt;<BR ALIGN="LEFT"/></TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">+ add(const T&amp;) : T&amp;<BR ALIGN="LEFT"/>+ findById(int) : T*<BR ALIGN="LEFT"/>+ filter(predicate) : vector&lt;T&gt;<BR ALIGN="LEFT"/>+ countIf(predicate) : int<BR ALIGN="LEFT"/>+ all(), size(), clear()<BR ALIGN="LEFT"/></TD></TR>
+    </TABLE>>];
+  Mission [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#F1ECFF">
+      <TR><TD><B>Mission</B></TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">- id_ : int<BR ALIGN="LEFT"/>- name_, timeline_, explorerType_ : string<BR ALIGN="LEFT"/>- status_, result_ : string<BR ALIGN="LEFT"/>- energy_ : int<BR ALIGN="LEFT"/><U>- totalCreated_ : int</U>  «static»<BR ALIGN="LEFT"/></TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">+ Mission(id, name, timeline, type, energy)<BR ALIGN="LEFT"/>+ Mission(..., status, result)  «overload»<BR ALIGN="LEFT"/>+ Mission(const Mission&amp;)  «copy ctor»<BR ALIGN="LEFT"/>+ launch(const Explorer&amp;)<BR ALIGN="LEFT"/>+ launch(const Explorer&amp;, int)  «overload»<BR ALIGN="LEFT"/>+ edit(...), cancel()<BR ALIGN="LEFT"/>+ duplicate(newId) : Mission<BR ALIGN="LEFT"/><U>+ totalCreated() : int</U><BR ALIGN="LEFT"/>+ operator==(), operator&lt;()<BR ALIGN="LEFT"/></TD></TR>
+    </TABLE>>];
+  Exc [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFE9D6"><TR><TD><B>ChronoVaultException</B><BR/>(extends std::runtime_error)</TD></TR></TABLE>>];
+  Inv [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFE9D6"><TR><TD>InvalidMission<BR/>Exception</TD></TR></TABLE>>];
+  Ins [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFE9D6"><TR><TD>InsufficientEnergy<BR/>Exception</TD></TR></TABLE>>];
+  Una [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFE9D6"><TR><TD>ExplorerUnavailable<BR/>Exception</TD></TR></TABLE>>];
+  ChronoVault -> Repository [arrowhead=none, arrowtail=diamond, dir=both, label=" owns 1"];
+  Repository -> Mission [arrowhead=vee, style=dashed, label=" Repository<Mission>"];
+  ChronoVault -> Exc [arrowhead=vee, style=dashed, label=" throws"];
+  Inv -> Exc [arrowhead=empty]; Ins -> Exc [arrowhead=empty]; Una -> Exc [arrowhead=empty];
+  { rank=same; Repository; Exc; }
+  { rank=same; Mission; Inv; Ins; Una; }
+}

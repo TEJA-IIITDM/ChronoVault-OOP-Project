@@ -1,0 +1,60 @@
+{
+  "energy": 240,
+  "explorers": [
+    {
+      "available": true,
+      "type": "Historian"
+    },
+    {
+      "available": true,
+      "type": "Engineer"
+    },
+    {
+      "available": true,
+      "type": "Guardian"
+    },
+    {
+      "available": true,
+      "type": "Scientist"
+    }
+  ],
+  "missions": [
+    {
+      "energy": 50,
+      "explorerType": "Historian",
+      "id": 1,
+      "name": "Restore the Archive",
+      "result": "Verified historical records",
+      "status": "Completed",
+      "timeline": "Ancient Library"
+    },
+    {
+      "energy": 70,
+      "explorerType": "Engineer",
+      "id": 2,
+      "name": "Repair the Steam Engine",
+      "result": "Awaiting launch",
+      "status": "Planned",
+      "timeline": "Steam Age"
+    },
+    {
+      "energy": 100,
+      "explorerType": "Scientist",
+      "id": 3,
+      "name": "Deep Ocean Survey",
+      "result": "Analysed temporal anomalies (20 CU refunded)",
+      "status": "Completed",
+      "timeline": "Lost Ocean"
+    },
+    {
+      "energy": 60,
+      "explorerType": "Guardian",
+      "id": 4,
+      "name": "Guard the Future Gate",
+      "result": "Awaiting launch",
+      "status": "Planned",
+      "timeline": "Future City"
+    }
+  ],
+  "nextId": 5
+}

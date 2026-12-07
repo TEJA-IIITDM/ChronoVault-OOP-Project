@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChronoVault | Temporal Mission Control</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="topbar"><button class="icon-btn" id="menuBtn" aria-label="Open navigation">☰</button><div class="brand-small">◈ ChronoVault</div><span class="pill">SYSTEM ONLINE</span></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div style="font-size:2rem;color:var(--cyan)">◈</div><div><strong>ChronoVault</strong><span>Temporal Mission Control</span></div></div>
+  <nav>
+    <a href="#dashboard" class="active" data-page="dashboard">◫ &nbsp; Dashboard</a>
+    <a href="#missions" data-page="missions">⌁ &nbsp; Mission Control</a>
+    <a href="#explorers" data-page="explorers">◉ &nbsp; Explorer Registry</a>
+    <a href="#history" data-page="history">◷ &nbsp; Mission History</a>
+    <a href="#stats" data-page="stats">▤ &nbsp; Statistics</a>
+  </nav>
+  <div class="side-foot"><span class="pill">● SYSTEM ONLINE</span><small>End-semester build · v2.0</small></div>
+</aside>
+
+<main id="main" tabindex="-1">
+
+<!-- ================= DASHBOARD ================= -->
+<section id="page-dashboard" class="page">
+  <div class="row between"><div><h1>Mission Dashboard</h1><p class="lead">Your overview of temporal operations and available resources.</p></div><button class="btn" data-goto="missions">＋ Create mission</button></div>
+  <div class="grid cols-4">
+    <div class="card stat cy"><span class="l">TOTAL MISSIONS</span><span class="n" id="statMissions">0</span><span class="muted">All recorded operations</span></div>
+    <div class="card stat ok"><span class="l">AVAILABLE ENERGY</span><span class="n"><span id="statEnergy">500</span><small> CU</small></span><span class="muted">Mission power reserve</span></div>
+    <div class="card stat vi"><span class="l">EXPLORERS</span><span class="n" id="statExplorers">4</span><span class="muted">Ready for assignment</span></div>
+    <div class="card stat"><span class="l">COMPLETED</span><span class="n" id="statCompleted">0</span><span class="muted">Successful launches</span></div>
+  </div>
+  <div class="grid cols-2" style="margin-top:18px">
+    <div class="card"><div class="row between"><h2>Recent missions</h2><button class="btn ghost sm" data-goto="history">View history →</button></div><div id="recentList" class="empty">No missions yet. Create your first mission to get started.</div></div>
+    <div class="card"><h2>System status</h2>
+      <ul class="list">
+        <li><span>Temporal core</span><span class="pill ok">Online</span></li>
+        <li><span>Energy reserve</span><span class="pill ok" id="energyPill">Operational</span></li>
+        <li><span>Explorer registry</span><span class="pill ok" id="explorerPill">4 registered</span></li>
+        <li><span>Storage</span><span class="pill ok">Saved to file</span></li>
+      </ul>
+      <p class="hint">Mission data is saved automatically to <span class="mono">data/missions.json</span>.</p>
+    </div>
+  </div>
+  <div class="grid cols-2" style="margin-top:18px">
+    <div class="card"><h2>Energy reserve</h2>
+      <div class="meter" style="grid-template-columns:1fr 90px"><div class="bar"><span id="energyBar" style="width:100%"></span></div><span id="energyText" class="muted">500 / 500 CU</span></div>
+      <div class="row" style="margin-top:10px"><button class="btn sm" id="rechargeBtn">Recharge +100 CU</button><button class="btn ghost sm" id="refillBtn">Refill to full</button></div>
+      <p class="hint">Two overloaded C++ functions: <span class="mono">rechargeEnergy(int)</span> and <span class="mono">rechargeEnergy()</span>.</p>
+    </div>
+    <div class="card"><h2>Data storage</h2>
+      <p class="muted" style="margin-top:0">Missions, energy and explorer availability are written to a file, so they are still there after the server restarts.</p>
+      <div class="row"><button class="btn sm" id="saveBtn">Save now</button><button class="btn ghost sm" id="loadBtn">Reload from file</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MISSION CONTROL ================= -->
+<section id="page-missions" class="page" hidden>
+  <h1>Mission Control</h1><p class="lead">Configure a mission, reserve energy, and launch a temporal operation.</p>
+  <div class="grid cols-2">
+    <div class="card"><h2>New mission parameters</h2>
+      <form id="missionForm">
+        <div class="field"><label for="missionName">Mission name</label><input id="missionName" maxlength="60" placeholder="e.g. Restore the Archive" required><span class="hint">Use a short, meaningful name.</span></div>
+        <div class="field"><label for="timeline">Target timeline</label><select id="timeline"><option>Ancient Library</option><option>Steam Age</option><option>Future City</option><option>Lost Ocean</option></select></div>
+        <div class="field"><label for="explorerType">Assign explorer</label><select id="explorerType"><option>Historian</option><option>Engineer</option><option>Guardian</option><option>Scientist</option></select></div>
+        <div class="field"><label for="energy">Energy allocation (20–200 CU)</label><input type="number" id="energy" min="20" max="200" placeholder="50 (default)"><span class="hint">Leave empty to use the default 50 CU. Current reserve: <b id="energyHint">500 CU</b></span></div>
+        <button class="btn" type="submit">Create mission</button>
+      </form>
+    </div>
+    <div class="card"><h2>Launch checklist</h2>
+      <ul class="list"><li><span>1. Name the mission</span><span class="pill">Required</span></li><li><span>2. Select a timeline</span><span class="pill">Required</span></li><li><span>3. Assign an explorer</span><span class="pill">Required</span></li><li><span>4. Reserve energy</span><span class="pill">20–200 CU</span></li></ul>
+      <p class="hint">Creating a mission deducts its energy allocation. Launching runs the assigned explorer's action through the C++ backend. A Scientist gets 20% of the energy back after launch.</p>
+      <div id="missionFeedback" class="hint" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px"><h2>Pending operations</h2><div id="pendingList" class="empty">No pending missions.</div></div>
+</section>
+
+<!-- ================= EXPLORER REGISTRY ================= -->
+<section id="page-explorers" class="page" hidden>
+  <h1>Explorer Registry</h1><p class="lead">Four specialist classes support different mission objectives. An explorer on leave cannot be assigned.</p>
+  <div class="grid cols-2" id="explorerCards"><div class="loading">Loading explorer registry…</div></div>
+</section>
+
+<!-- ================= MISSION HISTORY ================= -->
+<section id="page-history" class="page" hidden>
+  <h1>Mission History</h1><p class="lead">Search, filter and manage every mission recorded by ChronoVault.</p>
+  <div class="card filters">
+    <div class="row">
+      <input id="searchBox" type="search" placeholder="Search by name, timeline or ID…" aria-label="Search missions">
+      <select id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option><option>Planned</option><option>Completed</option><option>Cancelled</option></select>
+      <select id="explorerFilter" aria-label="Filter by explorer"><option value="">All explorers</option><option>Historian</option><option>Engineer</option><option>Guardian</option><option>Scientist</option></select>
+      <button class="btn ghost sm" id="clearFilters">Clear</button>
+    </div>
+    <div class="hint" id="resultCount" style="margin-top:8px"></div>
+  </div>
+  <div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>ID</th><th>Mission</th><th>Timeline</th><th>Explorer</th><th>Energy</th><th>Status</th><th>Actions</th></tr></thead><tbody id="historyRows"><tr><td colspan="7" class="muted">No missions recorded.</td></tr></tbody></table></div>
+</section>
+
+<!-- ================= STATISTICS ================= -->
+<section id="page-stats" class="page" hidden>
+  <h1>Mission Statistics</h1><p class="lead">Summary figures calculated by the C++ backend.</p>
+  <div class="grid cols-4">
+    <div class="card stat cy"><span class="l">TOTAL MISSIONS</span><span class="n" id="sTotal">0</span><span class="muted">In the records</span></div>
+    <div class="card stat ok"><span class="l">COMPLETION RATE</span><span class="n"><span id="sRate">0</span><small>%</small></span><span class="muted">Completed ÷ total</span></div>
+    <div class="card stat vi"><span class="l">AVERAGE ENERGY</span><span class="n"><span id="sAvg">0</span><small> CU</small></span><span class="muted">Per mission</span></div>
+    <div class="card stat"><span class="l">CREATED THIS SESSION</span><span class="n" id="sSession">0</span><span class="muted">Static counter in C++</span></div>
+  </div>
+  <div class="grid cols-2" style="margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+    <div class="card"><h2>Missions by status</h2><div id="byStatus"></div></div>
+    <div class="card"><h2>Missions by explorer</h2><div id="byExplorer"></div></div>
+    <div class="card"><h2>Missions by timeline</h2><div id="byTimeline"></div></div>
+    <div class="card"><h2>Energy report</h2><p id="energyReport" class="mono muted" style="margin-top:0"></p><p class="hint" id="largest"></p><p class="hint">Text produced by a C++ <b>friend function</b> that reads the private energy data.</p></div>
+  </div>
+</section>
+
+<footer class="muted" style="margin-top:30px;font-size:.85rem">ChronoVault · Educational C++ OOP project · Data is saved to data/missions.json.</footer>
+</main>
+
+<!-- Edit mission dialog -->
+<dialog id="editDialog">
+  <div class="dlg-head"><h2>Edit mission <span id="editId"></span></h2><button class="icon-btn" id="editClose" aria-label="Close">✕</button></div>
+  <form id="editForm">
+    <div class="field"><label for="editName">Mission name</label><input id="editName" maxlength="60" required></div>
+    <div class="field"><label for="editTimeline">Target timeline</label><select id="editTimeline"><option>Ancient Library</option><option>Steam Age</option><option>Future City</option><option>Lost Ocean</option></select></div>
+    <div class="field"><label for="editExplorer">Assign explorer</label><select id="editExplorer"><option>Historian</option><option>Engineer</option><option>Guardian</option><option>Scientist</option></select></div>
+    <div class="field"><label for="editEnergy">Energy allocation (20–200 CU)</label><input type="number" id="editEnergy" min="20" max="200" required></div>
+    <div class="hint" id="editFeedback" aria-live="polite"></div>
+    <div class="row" style="margin-top:10px"><button class="btn" type="submit">Save changes</button><button class="btn ghost" type="button" id="editCancel">Cancel</button></div>
+  </form>
+</dialog>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="/js/app.js"></script>
+</body>
+</html>

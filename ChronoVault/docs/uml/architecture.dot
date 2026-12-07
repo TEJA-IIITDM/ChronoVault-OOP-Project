@@ -1,0 +1,21 @@
+digraph A {
+  graph [rankdir=TB, fontname="Helvetica", bgcolor="white", pad=0.25, nodesep=0.5, ranksep=0.6];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, margin="0.15,0.1"];
+  edge  [fontname="Helvetica", fontsize=10];
+
+  subgraph cluster_b { label="Browser (public/)"; style="rounded,dashed"; color="#5A6473";
+    ui [label="index.html\nstyle.css\napp.js\n\nDashboard, Mission Control,\nExplorer Registry,\nMission History, Statistics", fillcolor="#E8F4FA"]; }
+
+  subgraph cluster_s { label="C++17 server process"; style="rounded,dashed"; color="#5A6473";
+    api [label="main.cpp\nhttplib routes\nguarded() try/catch", fillcolor="#FFF6DD"];
+    core [label="ChronoVault class\n(business rules)\n\nRepository<Mission>\nunique_ptr<Explorer> x4\nstatic Mission counter\nfriend energyReport()", fillcolor="#F1ECFF"];
+    exc [label="Exceptions.h\nInvalidMission\nInsufficientEnergy\nExplorerUnavailable", fillcolor="#FFE9D6"];
+  }
+  file [label="data/missions.json\n(file handling)", shape=cylinder, fillcolor="#DDF7E8"];
+
+  ui -> api [label="fetch()  HTTP + JSON", dir=both];
+  api -> core [label="method calls", dir=both];
+  core -> exc [label="throw", style=dashed];
+  exc -> api [label="catch ->\nHTTP 400 / 409", style=dashed];
+  core -> file [label="saveToFile()\nloadFromFile()", dir=both];
+}

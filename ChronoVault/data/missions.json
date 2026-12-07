@@ -1,0 +1,11 @@
+{
+  "energy": 500,
+  "explorers": [
+    {"available": true, "type": "Historian"},
+    {"available": true, "type": "Engineer"},
+    {"available": true, "type": "Guardian"},
+    {"available": true, "type": "Scientist"}
+  ],
+  "missions": [],
+  "nextId": 1
+}
